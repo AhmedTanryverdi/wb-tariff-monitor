@@ -1,5 +1,5 @@
 import axios from "axios";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 export async function fetchTariffs() {
 	try {
@@ -9,12 +9,19 @@ export async function fetchTariffs() {
 				headers: {
 					Authorization: env.wb.apiToken,
 				},
+				params: {
+					date: new Date().toISOString().split("T")[0],
+				},
 			},
 		);
 
 		return response.data;
 	} catch (error) {
-        console.error("Ошибка при получении тарифов WB:", error);
+        console.error(
+			"Ошибка при получении тарифов WB:",
+			error.response?.status,
+			error.response?.data,
+		);
         throw error;
     }
 }

@@ -1,4 +1,4 @@
-import { db } from "../config/knex";
+import { db } from "../config/knex.js";
 
 export async function saveTariffs(tariffs) {
 	return db("tariffs")
@@ -10,5 +10,5 @@ export async function saveTariffs(tariffs) {
 export async function getTodayTariffs() {
 	return db("tariffs")
 		.where("date", new Date().toISOString().slice(0, 10))
-		.orderBy("box_delivery_coef", "asc");
+		.orderBy("box_delivery_coef_expr", "asc");
 }

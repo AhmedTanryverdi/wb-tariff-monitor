@@ -7,7 +7,7 @@ dotenv.config();
 const keyFilePath = process.env.GOOGLE_KEY_FILE_PATH;
 
 const auth = new google.auth.GoogleAuth({
-	keyFile: keyFilePath,
+	keyFile: `./${keyFilePath}`,
 	scopes: [
 		"https://www.googleapis.com/auth/spreadsheets",
 		"https://www.googleapis.com/auth/drive",
